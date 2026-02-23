@@ -1,0 +1,289 @@
+ALGOITMO PRINCIPAL
+//Realizar operaciones de union, interseccion, dSierencia con conjuntos alfanumericos
+
+Carater: op,op2,x,accr,resp,res1,res2;//Declaracion de variables de tipo caracter
+String: dato,e,; // Declaracion de variables tipo string (cadena)
+Entero: complt,pn,nr,uni,uni2; //Declaracion de Variables tipo entero
+
+e= "true" // inicializamos el valor de entrada del ciclo
+Mientras e == "true" hacer //ciclo pirncipal del programa
+
+	nr=0
+	accr=""
+	resp=""
+	res1=""
+	res2=""
+	op2=""
+	Escribir ("****************************************");
+	Escribir ("UCV. Facultad de Ciencias");
+	Escribir ("Escuela de Computacion");
+	Escribir ("Algoitmos y Programacion");
+	Escribir ("Mini-proyecto 3. Algo matematicoso");
+	Escribir ("****************************************");
+	Escribir ("Menu Principal:");
+	Escribir (1.Desarrolladoes);
+	Escribir (2.Operaciones con conjuntos);
+	Escribir (3.Salir );
+	Escribir ("Po favo, indique su opcion: ");//Pedimos al usuario que suministe la opcion con que desea continuar dentro de la aplicaccion 
+	leer (op);
+	
+	Seleccion //Concidional para la elegir cual opcion continuara el programa
+		op == 2//Condicional que hara que el programa  opere los conjuntos 
+			Escribir ("Opcion 2-  Operaciones con Conjuntos")
+			Escribir ("Suministre los conjuntos a trabajar. Ejemplo: A={0,2,4,6,8,10} B={1,2,3} :")	// Pedimos al usuario la cadena de conjuntos
+			Leer (dato)
+			complt=longitud(dato)//usamos la herramienta len para conocer la longitudgitud de caracteres de la variable dato
+			Si complt>=11 entonces
+				pn=2//inicializamos la variable pn en 2 para luego usarla como contado
+				x=""
+				Mientras x != " " hacer
+					pn=pn+1
+					Si pn == complt entonces
+						pn = -1
+						//A continuacion usamos el comando de captura de datos de una cadena del lenguaje python que no posee una equivalencia en pseudofomal
+					FSi
+					//x = dato[pn]
+				FMientras
+				//l1 = (dato[0])   
+				//i1 = (dato[1])	
+				//ll1 = (dato[2])	
+				//ll2 = (dato[(pn-1)])		
+				//l2 = (dato[(pn+1)])	
+				//i2 = (dato[(pn+2)])		
+				//ll3 = (dato[(pn+3)])		
+				//ll4 = (dato[cmplt-1])
+				//a = dato[3:pn-1]
+				//b = dato[pn+4:cmplt-1]
+				m=0 //inicializamos la variable en 0
+				l=0 //inicializamos la variable en 0
+				Si (pn < 0) o (orden ascii(l1) < 64) o (orden ascii(l2) < 64) o (orden ascii(l1) > 91) o (orden ascii(l2) > 91) o (orden ascii(ll1) != 123) o (orden ascii(ll3) != 123) o (orden ascii(ll2) != 125) o (orden ascii(ll4) != 125) o (orden ascii(i1) != 61) o (orden ascii(i2) != 61) entonces /condiconal para evaluarr los rangos de elementos alfanumericos dentro de los conjuntos
+					Escribir "Error, formato incorrecto, debe ingresar los datos de la siguiente foma A={0,2,4,6,8,9} B={1,2,3}"  // Si se presenta algun carater fuera de rango lanzara este error
+					nr=nr-1
+				Sino
+					la= longitud(a) // medimos y capturamos la cantidad de caracteres en el primer conjunto
+					lb= longitud(b) // medimos y capturamos la cantidad de caracteres en el segundo conjunto
+					pn2=0
+					d=0
+					iguales=""
+					dif=""
+					ig=""
+					cont=0
+					Mientras cont <longitud(a) hacer  //comparamos elemento por elemento cada cadena para poder arrojar un resultado
+						//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+						elemento=a[cont] 
+						cont2=0
+						ElementoIgual=0
+						Mientras(cont2<longitud(b)):
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							elemento2=b[cont2]
+							Si elemento==elemento2 entonces 
+									ig=ig+elemento+","
+									ElementoIgual=1 // Preparamos la variable para usarla en la union
+							Fsi	
+							cont2=cont2+2
+							Si ElementoIgual==0  entonces
+								dif=dif+elemento+"," // Preparamos la variable para usarla en la  diferencia 
+							Fsi
+							cont=cont+2
+						FMientras	
+						dSi2=""
+						ig2=""
+						cont4=0
+						Mientras cont4 < longitud(b) hacer 
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							elemento1=b[cont4]
+							cont3=0
+							ElementoIgual1=0
+							Mientras cont3<longitud(a) hacer
+								//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+								elemento2i=a[cont3]
+								Si elemento1==elemento2i entonces
+									ElementoIgual1=1
+								Fsi
+								cont3=cont3+2
+							FMientras
+							Si(ElementoIgual1==0):
+								dif2=dif2+elemento1+"," // preparamos la variable para usarla en la diferencia
+							Fsi
+							cont4=cont4+2
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							ig1=ig[0:longitud(ig)-1]
+							dif1i=dif[0:longitud(dSi)-1]
+							dif2i=dif2[0:longitud(dSi2)-1]
+							uni= "ig1+",dif1i+",dif2i"
+						cont=0
+						cont2=0
+						Mientras cont < longitud(a) hacer
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							argu=a[cont]
+							cont=cont+2
+							cont2=cont
+							Mientras cont2 < longitud(a) hacer 
+								//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+								argu2=a[cont2]
+								cont2=cont2+2
+								Si argu==argu2 entonces
+									Escribir ("****************************************")
+									Escribir ("Dentro de los conjuntos no debe haber elementos semejantes") //Error al momento de conseguir dos elementos iguales en el primer conjunto 
+									Escribir ("****************************************")
+									close=1
+									conti=2
+									nr=nr-1
+								Fsi
+							FMientras
+						FMientras
+						cont3=0
+						cont4=0
+						Mientras cont3 < longitud(b) hacer
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							argu3=b[cont3]
+							cont3=cont3+2
+							cont4=cont3
+							Mientras cont4 < longitud(b) hacer
+								//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+								argu4=b[cont4]
+								cont4=cont4+2
+								Si argu3==argu4 entonces 
+									Escribir ("****************************************")
+									Escribir ("Dentro de los conjuntos no debe haber elementos semejantes")  //Error al momento de conseguir dos elementos iguales en el segundo conjunto 
+									Escribir ("****************************************")
+									close=1
+									conti=2
+									nr=nr-1
+								FSi
+							FMientras
+							Mientras (m<la) entonces
+								//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+								m1=a[m]
+								m=m+2
+							FMientras
+							Mientras m < la hacer
+							//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+							m1=a[m]
+							m=m+2
+							Si (orden ascii(m1) >= 65 ) y (orden ascii(m1) <= 96) o (orden ascii(m1) == 32) o (orden ascii(m1) == 44) entonces  // Condicionamos el rango del error de los caracteres ingrresados
+								Escribir ("Error las letras deben estar en minuscula y no pueden haber espacios en los datos del conjunto los datos deben poseer\nun valor unico es decir de la forma a,1,c") // Mostramos el error si la condicion se cumple
+								conti=2
+								nr=nr-1
+								close=1
+						FMientras
+						l=0
+						Mientras l < lb hacer
+							l1=b[l]
+							l=l+2
+							Si (orden ascii(l1)>=65) y (orden ascii(l1)<=96) o (orden ascii(l1)==32) o (orden ascii(l1)==44) entonces // Condicionamos el rango del error de los caracteres ingrresados
+								Escribir ("Error las letras deben estar en minuscula y no pueden haber espacios en los datos del conjunto los datos deben poseer\nun valor unico es decir de la forma a,1,c") // Mostramos el error si la condicion se cumple
+								conti=2
+								nr=nr-1
+								close=1
+							FSi
+						FMientras
+						conti=1
+						Mientras conti == 1 hacer  
+							Escribir ( "****************************************")
+							Escribir ("Escoja la operacion a realizar:)
+							Escribir ("1.Union")
+							Escribir ("2.Interseccion")
+							Escribir ("3.Diferencia")
+							Escribir ("Por favor, indique su opcion: ") // Pedimos al usario que operacion realizaremos con los conjuntos
+							leer (op2)
+							Escribir ( "****************************************")
+							Si op2!=1 and op2!= 2 and op2!= 3 entonces
+								Escribir ("Error. Opciones validas solo 1,2 y 3") // Lanzamos error si el usuario no coloca una opcion valida
+							Sino
+								Seleccion  // Seleccion para determinar segun la opcion ingresada que instrucciones relizara
+									op2==1 //Opcion de resultado de la union de los conjuntos
+										accr= accr+" Union,"
+										resp= "AUB : {"+uni+"}"
+										conti=2
+										Escribir ("Opcion 2.1 - Union")
+										Escribir ("El resultado de AUB es igual a: {"+uni+"}")
+										Escribir ("****************************************")
+									op2==2 
+										accr= accr+" Interseccion,"
+										resp= "AnB : {"+ig1+"}"
+										conti=2
+										Escribir ("Opcion 2.2 - Interseccion")
+										Escribir ("El resultado de AnB es igual a: {"+ig1+"}")
+										Escribir ("****************************************")
+									op2 == 3
+										accr= accr+" Diferencia,"
+										resp= "La diferencia entre A-B : {"+dif1i+"} La diferencia entre B-A : {"+dif2i+"}"
+										conti=2
+										Escribir ("Opcion 2.3 - Diferencia") 
+										Escribir ("El resultado de la diferencia entre A-B es igual a: {"+dif1i+"}")
+										Escribir ("El resultado de la dSierencia entre B-A es igual a: {"+dif2i+"}")
+										Escribir ("****************************************")
+								FSeleccion
+							FSi
+						FMientras
+					FMientras	
+				FSi
+			Sino
+				Escribir ("Error al ingresar datos no se puede procesar el conjunto")
+		Mientras nr == 1 entonces
+			res1=resp
+		FMientras
+		res2=resp
+		exit=1
+		op == 1 //Opcion para ver los creditos de los desarrolladoes de esta aplicacion
+			Escribir ("Opcion 1 - DesarrolladoesEscribir");
+			Escribir (	"Jhonatan GonzalezEscribir");
+			Escribir (	"C.I.: 20.026.641");
+			Escribir (	"Seccion C3");
+			Escribir (	"Pedro Boll");
+			Escribir ( 	"C.I.: 20.173.376");
+			Escribir ( 	"Seccion C3");
+			Escribir ("Gracias po usar esta apliacion");
+			Escribir ("****************************************");
+		Mientras exit == 1 o conti == 2 hacer
+			Escribir ("Volver al Menu principal (Mp), Salir(S): ")
+			Leer (Salida)
+			Escribir ("****************************************")
+			exit ==2
+			Seleccion
+				salida == "s" o salida == "S" 
+					e="false"
+					//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+					accr1=accr[1:longitud(accr)-1]
+					if nr==0 :
+					accr1= "no se realizo ninguna accion"
+					res1= "no se realizo ningun conjunto"
+					res2= "no se realizo ningun conjunto"
+					Escribir ("Opcion 3- Salir del Programa")
+					Escribir ("Cantidad de conjuntos utilizados:"+nr,)
+					Escribir ("Operaciones realizadas:"+accr1)
+					Escribir ("Primer conjunto creado:"+res1)
+					Escribir ("Ultimo conjunto creado:"+res2)
+					Escribir ("Gracias por usar este programa!")
+					Escribir("Presione cualquier tecla para salir")
+					leer (fn)
+				salida == "Mp" or salida == "MP" or salida == "mp" or salida == "mP" :
+					e="true"
+				salida != "s" o salida != "S" o salida != "Mp" o salida != "MP" o salida != "mp" o salida != "mP" 
+					Escribir ("No es una opcion valida opciones validas solo Mp o S)
+					exit = 1
+			FSeleccion
+		FMientras
+		op == 3 entonces/Opcion que nos determina una salida a la aplicacion
+			//se usa de nuevo la funcion de captura de datos de una cadena presente en python
+			accr1=accr[1:longitud(accr)-1]
+			if nr==0 :
+			accr1= "no se realizo ninguna accion"
+			res1= "no se realizo ningun conjunto"
+			res2= "no se realizo ningun conjunto"
+			Escribir ("Opcion 3- Salir del Programa")
+			Escribir ("Cantidad de conjuntos utilizados:"+nr,)
+			Escribir ("Operaciones realizadas:"+accr1)
+			Escribir ("Primer conjunto creado:"+res1)
+			Escribir ("Ultimo conjunto creado:"+res2)
+			Escribir ("Gracias por usar este programa!")
+			Escribir("Presione cualquier tecla para salir")
+			leer (fn)
+		op =! 1 o  op != 2 o op !=3
+			Escribir ("La opcion no es valida, las opciones validas son 1,2, o 3"
+	Sino
+		Escribir ("La opcion no es valida, las opciones validas son 1,2, o 3");
+	Fsi
+FMientras
+FALGORITMO PRINCIPAL

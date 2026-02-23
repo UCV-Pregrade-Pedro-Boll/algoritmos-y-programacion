@@ -1,0 +1,251 @@
+ALGOITMO PRINCIPAL
+//Calcular cuanto tiempo ha transcurrido dada una fecha de inicio y otra segunda fecha termino
+
+Carater: op;//Declaracion de variables de tipo caracter
+Entero: uni, uni2, f1s, f2s; // Declaracion de variables de tipo entero
+string: f1, f2;// Declaracion de variables de tipo string
+
+Escribir ("****************************************");
+Escribir ("UCV. Facultad de Ciencias");
+Escribir ("Escuela de Computacion");
+Escribir ("Algoritmos y Programacion");
+Escribir ("Mini-proyecto 2. ¿Cuanto Tiempo?");
+Escribir ("****************************************");
+Escribir ("Menu Principal:");
+Escribir (1.Desarrolladoes);
+Escribir (2.Determinacion del Tiempo);
+Escribir (3.Salir );
+Escribir ("Por favor, indique su opcion: ");//Pedimos al usuario que suministe la opcion con que desea continuar dentro de la aplicaccion
+leer (op);
+
+Si (op == 1) o (op == 2) o (op == 3) entonces//Concidional para la elegir cual opcion continuara el programa
+	Si (op == 2) entonces//Condicional que hara que el programa calcule la diferencia de tiempo transcurrida ente dos fechas dadas
+		Escribir ("Introduzca la primera fecha con su hoa ejemplo: 01/01/2000 00:00:01 :");
+		Leer (f1);
+		Escribir ("Introduzca la segunda fecha con el mismo fomato de la fecha anterio: "); 
+		Leer (f2);
+		
+		//A continuacion se llama a la funcion de captura de recursos de una cadena y su posterio transfomacion a datos de tipo entero dentro de python 
+		//pero al no tener equivalencia en pseudofomal colocamos una mencion de la misma;
+		//d = int(f1[0:2]); 
+		//m = int(f1[3:5]);
+		//a = int(f1[6:11]);
+		//h = int(f1[11:13]);
+		//mn = int(f1[14:16]);
+		//s = int(f1[17:29]);
+		//d2 = int(f2[0:2]);
+		//m2 = int(f2[3:5]);
+		//a2 = int(f2[6:11]);
+		//h2 = int(f2[11:13]);
+		//mn2 = int(f2[14:16]);
+		//s2 = int(f2[17:29]);
+		//Luego de capturar los datos capturamos los separadoes de la misma manera;
+		//ci= f1[2];
+		//cii= f1[5];
+		//pi= f1[13];
+		//pii= f1[16];
+		//c1 = f2[2];
+		//c2= f2[5];
+		//p1= f2[13];
+		//p2= f2[16];
+		
+		Si (ci == "/") y (cii == "/") y (pi == ":") y (pii == ":") y (c1 == "/") y (c2 == "/") y (p1 == ":") y (p2 == ":") entonces //condicionamos que los separadores sean los correctos
+			f1s = (a * 31104000)+(m * 2592000)+(d * 86400)+(h * 3600)+(mn * 60)+s;//transformacion de todos los datos de la fecha numero 1 para trabajar en base a segundos
+			f2s = (a2 * 31104000)+(m2 * 2592000)+(d2 * 86400)+(h2 * 3600)+(mn2 * 60)+s2;//Transformacion de todos los datos de la fecha numero 2 para trabajar en base a segundos
+			
+			Si (m==2 y d==29 y a==2001) o (m==2 y d==29 y a==2002) o (m==2 y d==29 y a==2003) o (m==2 y d==29 y a==2005) o (m==2 y d==29 y a==2006) o (m==2 y d==29 y a==2007) o (m==2 y d==29 y a==2009) o (m2==2 y d2==29 y a2==2001) o (m2==2 y d2==29 y a2==2002) o (m2==2 y d2==29 y a2==2003) o (m2==2 y d2==29 y a2==2005) o (m2==2 y d2==29 y a2==2006) o (m2==2 y d2==29 y a2==2007) o (m2==2 y d2==29 y a2==2009) entonces //condicional para simunistrar el caracter de año biciesto en febrero
+				Escribir ("Error: Uno o ninguno de los años es biciesto en tal caso Febrero solo posee 28 dias");
+			Sino
+				
+				Si (m==2 y d>=30) o (m2==2 y d2>=30)entonces //concidional para captar si febrero posee mas de 30 dias 
+					Escribir ("Error: Febrero no puede tener mas de 30 dias");
+				Sino
+					
+					Si (d==31 y m==2) o (d==31 y m==4) o (d==31 y m==6 )o (d==31 y m==9) o (d==31 y m==11 ) o (d2==31 y m2==2) o (d2==31 y m2==4) o (d2==31 y m2==6 )o (d2==31 y m2==9) o (d2==31 y m2==11 )entonces//condicional para validar los meses que poseen 31 dias
+						Escribir ("Error: Alguno de los meses no posee mas de 30 dias");
+					Sino
+						
+						Si f1s>f2s entonces //condicionamos que la primera fecha debe ser siempre menor a la segunda al momento de realizar el calculo 
+							Escribir ("Error: la segunda fecha debe ser mayo a la primera");
+						Sino
+							
+							Si (d < 1 o d > 31) o (m < 1 o m > 12) o (a < 2000 o a > 2009) o (h < 0 o h > 23) o (mn < 0 o mn > 59) o (s < 0 o s > 59) o (d2 < 1 o d2 > 31) o (m2 < 1 o m2 > 12) o (a2< 2000 o a2> 2009) o (h2 < 0 o h2 > 23) o (mn2< 0 o mn2 > 59) o (s2<0 o s2 >59) entonces//calculamos el intervalo de años, meses, horas, minutos y segundos con que se trabajara en el calculo
+								Escribir ("Error: alguna de los valores ingresados en las fechas no es valido");
+							Sino
+								ts = f2s-f1s//Aqui llevamos a cabo la transfomacion de tiempo para llevarlos a una base(en segundos) para poder calcular el tiempo transcurrido
+								A= ts div 31104000//Determinamos la cantidad de años transcurridos
+								x= ts mod 31104000
+								M= x div 2592000//Determinamos la cantidad de meses transcurridos
+								x= x mod 2592000
+								D= x div 86400//Determinamos la cantidad de dias transcurridos
+								x= x mod 86400
+								H= x div 3600//Determinamos la cantidad de horas transcurridos
+								x= x mod 3600
+								MN= x div 60//Determinamos la cantidad de minutos transcurridos
+								S= x mod 60//Determinamos la cantidad de segundos transcurridos
+								
+								Seleccion//Seleccion para determinar que valor en castellano tomaran la fecha 1 y la fecha 2 originales 
+									 a ==2000: a = "dos mil"
+									 a ==2001: a = "dos mil uno"
+									 a ==2002: a = "dos mil dos"
+									 a ==2003: a = "dos mil tres"
+									 a ==2004: a = "dos mil cuatro"
+									 a ==2005: a = "dos mil cinco"
+									 a ==2006: a = "dos mil seis"
+									 a ==2007: a = "dos mil siete"
+									 a ==2008: a = "dos mil ocho"
+									 a ==2009: a = "dos mil nueve"
+									 a2 ==2000: a2 = "dos mil"
+									 a2 ==2001: a2 = "dos mil uno"
+									 a2 ==2002: a2 = "dos mil dos"
+									 a2 ==2003: a2 = "dos mil tres"
+									 a2 ==2004: a2 = "dos mil cuatro"
+									 a2 ==2005: a2 = "dos mil cinco"
+									 a2 ==2006: a2 = "dos mil seis"
+									 a2 ==2007: a2 = "dos mil siete"
+									 a2 ==2008: a2 = "dos mil ocho"
+									 a2 ==2009: a2 = "dos mil nueve"
+									 m ==1: m = "Enero"
+									 m ==2: m = "Febrero"
+									 m ==3: m = "Marzo"
+									 m ==4: m = "Abril"
+									 m ==5: m = "Mayo"
+									 m ==6: m = "Junio"
+									 m ==7: m = "Julio"
+									 m ==8: m = "Agosto"
+									 m ==9: m = "Septiembre"
+									 m ==10: m = "Octubre"
+									 m ==11: m = "Noviembre"
+									 m ==12: m = "Diciembre"
+									 m2 ==1: m2 = "Enero"
+									 m2 ==2: m2 = "Febrero"
+									 m2 ==3: m2 = "Marzo"
+									 m2 ==4: m2 = "Abril"
+									 m2 ==5: m2 = "Mayo"
+									 m2 ==6: m2 = "Junio"
+									 m2 ==7: m2 = "Julio"
+									 m2 ==8: m2 = "Agosto"
+									 m2 ==9: m2 = "Septiembre"
+									 m2 ==10: m2 = "Octubre"
+									 m2 ==11: m2 = "Noviembre"
+									 m2 ==12: m2 = "Diciembre"
+									 d== 1: d= "primero"
+									 d ==2: d = "dos"
+									 d ==3: d = "tres"
+									 d ==4: d = "cuatro"
+									 d ==5: d = "cinco"
+									 d ==6: d = "seis"
+									 d ==7: d = "siete"
+									 d ==8: d = "ocho"
+									 d ==9: d = "nueve"
+									 d ==10: d = "diez"
+									 d ==11: d = "once"
+									 d ==12: d = "doce"
+									 d ==13: d = "trece"
+									 d ==14: d = "catorce"
+									 d ==15: d = "quince"
+									 d == 21: d = "veintiuno"
+									 d ==30: d = "treinta"
+									 d ==31: d = "treinta y uno"
+								FSeleccion
+
+									si (d>=16 y d<30) entonces
+										uni = d%10
+										Seleccion  
+											 uni == 1: ds =("uno")
+											 uni == 2: ds =("dos")
+											 uni == 3: ds =("tres")
+											 uni == 4: ds =("cuatro")
+											 uni == 5: ds =("cinco")
+											 uni == 6: ds =("seis")
+											 uni == 7: ds =("siete")
+											 uni == 8: ds =("ocho")
+											 uni == 9: ds =("nueve")
+										FSeleccion
+									FSi
+
+									Si (d>=16 and d<20) entonces
+										d= "dieci"+(ds)
+									Fsi
+
+									Si (d>21 and d<30) entonces
+										d= "veinti"+(ds)
+										Seleccion 
+											 d2==1: d2 ="primero"
+											 d2 ==2: d2 = "dos"
+											 d2 ==3: d2 = "tres"
+											 d2 ==4: d2 = "cuatro"
+											 d2 ==5: d2 = "cinco"
+											 d2 ==6: d2 = "seis"
+											 d2 ==7: d2 = "siete"
+											 d2 ==8: d2 = "ocho"
+											 d2 ==9: d2 = "nueve"
+											 d2 ==10: d2 = "diez"
+											 d2 ==11: d2 = "once"
+											 d2 ==12: d2 = "doce"
+											 d2 ==13: d2 = "trece"
+											 d2 ==14: d2 = "catorce"
+											 d2 ==15: d2 = "quince"
+											 d2 == 21: d2="veintiuno"
+											 d2 ==30: d2="treinta"
+											 d2 ==31: d2="treinta y uno"
+										FSeleccion
+									FSi
+
+									Si(d2>=16 y d2<30)entonces
+										uni2 = d2%10
+										Seleccion 
+											 uni2 == 1: ds2 =("uno")
+											 uni2 == 2: ds2 = ("dos")
+											 uni2 == 3: ds2 = ("tres")
+											 uni2 == 4: ds2 = ("cuatro")
+											 uni2 == 5: ds2 = ("cinco")
+											 uni2 == 6: ds2 = ("seis")
+											 uni2 == 7: ds2 = ("siete")
+											 uni2 == 8: ds2 = ("ocho")
+											 uni2 == 9: ds2 = ("nueve")
+										FSeleccion 
+									FSi
+
+									Si (d2>=16 y d2<20) entonces
+										d2= "dieci"+(ds2)
+									FSi
+
+									Si (d2>21 y d2<30) entonces
+										d2= "veinti"+(ds2)
+									Fsi
+							Fsi
+							
+									Escribir ("Del "+d+"de "+m+"del año "+a+" al "+d2+" de "+m2+" del año "+a2+" han transcurrido "+(A)+" Año(s) "+(M)+" mes(es) "+(D)+" dia(s) "+(H)+" hora(s) "+(MN)+" minuto(s) "+(S)+" segundo(s)");
+									Escribir ("****************************************");
+						Fsi
+					Fsi
+				Fsi	
+			Fsi
+		Sino				
+					Escribir "Error: ha ingresado un separador incorrecto");
+		FSi
+	
+	Si op == 3 ://Opcion que nos determina una salida a la aplicacion
+		Escribir ("Opcion 3 - salir");
+		Escribir ("Gracias por usar esta aplicacion");
+		Escribir ("Hasta luego");
+		Escribir ("****************************************");
+	FSi
+	
+	Si op == 1 ://Opcion para ver los creditos de los desarrolladores de esta aplicacion
+		Escribir ("Opcion 1 - DesarrolladoresEscribir");
+		Escribir (	"Jhonatan GonzalezEscribir");
+		Escribir (	"C.I.: 20.026.641");
+		Escribir (	"Seccion C3");
+		Escribir (	"Pedro Boll");
+		Escribir ( "C.I.: 20.173.376");
+		Escribir ( "Seccion C3");
+		Escribir ("Gracias por usar esta apliacion");
+		Escribir ("****************************************");
+	FSi
+
+Sino
+	Escribir ("La opcion no es valida, las opciones validas son 1,2, o 3");
+Fsi
+FAlgoritmo
